@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observatorio de la Primera Legislatura Ordinaria 2026 · Cámara de Diputados del Perú</title>
+<meta name="description" content="La función legislativa de la Cámara de Diputados del Perú en la Primera Legislatura Ordinaria 2026: proposiciones legislativas, dictámenes, Pleno, envíos al Senado y leyes.">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#resumen">Ir al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <div class="cabecera-fila">
+      <div class="cabecera-acciones">
+        <a class="enlace-autor" href="https://dgarcesg.github.io" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+          dgarcesg.github.io
+        </a>
+        <button type="button" class="boton-tema" id="boton-tema" aria-label="Cambiar entre modo claro y oscuro">Modo oscuro</button>
+      </div>
+    </div>
+    <h1>Observatorio de la Primera Legislatura Ordinaria 2026</h1>
+    <p class="resumen-texto" id="resumen-texto">—</p>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Secciones">
+  <div class="contenedor">
+    <a href="#resumen">Resumen</a>
+    <a href="#recorrido">Recorrido</a>
+    <a href="#ritmo">Ritmo</a>
+    <a href="#proponentes">Proponentes</a>
+    <a href="#bancadas">Bancadas</a>
+    <a href="#diputados">Diputados</a>
+    <a href="#comisiones">Comisiones</a>
+    <a href="#reglamento">Reglamento</a>
+    <a href="#senado">Senado</a>
+    <a href="#opiniones">Opiniones</a>
+    <a href="#buscador">Buscador</a>
+    <a href="#por-diputado">Por diputado</a>
+    <a href="#metodologia">Metodología</a>
+  </div>
+</nav>
+
+<div class="filtros" id="filtros">
+  <div class="contenedor filtros-fila">
+    <fieldset class="segmentado">
+      <legend>Origen</legend>
+      <label><input type="radio" name="origen" value="todos" checked><span>Todas</span></label>
+      <label><input type="radio" name="origen" value="nuevos"><span>Nuevas</span></label>
+      <label><input type="radio" name="origen" value="actualizaciones"><span>Actualizaciones</span></label>
+    </fieldset>
+    <label class="campo">Proponente
+      <select id="f-tipo"><option value="">Todos</option></select>
+    </label>
+    <label class="campo">Bancada
+      <select id="f-bancada"><option value="">Todas</option></select>
+    </label>
+    <label class="campo">Comisión
+      <select id="f-comision"><option value="">Todas</option></select>
+    </label>
+    <label class="campo">Presentadas desde
+      <input type="date" id="f-desde" min="2026-07-27" max="2026-12-21">
+    </label>
+    <label class="campo">hasta
+      <input type="date" id="f-hasta" min="2026-07-27" max="2026-12-21">
+    </label>
+    <button type="button" class="boton-secundario" id="f-limpiar">Limpiar filtros</button>
+  </div>
+  <div class="contenedor">
+    <p class="filtros-estado" id="filtros-estado" aria-live="polite">—</p>
+  </div>
+</div>
+
+<main class="contenedor">
+
+<!-- 1. RESUMEN -->
+<section id="resumen" class="seccion">
+  <h2>Resumen</h2>
+  <div class="tarjetas">
+    <article class="tarjeta">
+      <h3>Proposiciones presentadas</h3>
+      <p class="cifra" data-k="presentados">—</p>
+      <p class="detalle"><span data-k="nuevos">—</span> nuevas y <span data-k="actualizaciones">—</span> actualizaciones</p>
+    </article>
+    <article class="tarjeta">
+      <h3>Con dictamen de comisión</h3>
+      <p class="cifra" data-k="dictamen">—</p>
+      <p class="detalle"><span data-k="pctDictamen">—</span> de las derivadas a comisión</p>
+    </article>
+    <article class="tarjeta">
+      <h3>Aprobadas por el Pleno</h3>
+      <p class="cifra" data-k="aprobados">—</p>
+      <p class="detalle" data-k="aprobadosDetalle">—</p>
+    </article>
+    <article class="tarjeta destacada">
+      <h3>Enviadas al Senado</h3>
+      <p class="cifra"><span data-k="propuestas">—</span> <span class="unidad">propuestas</span></p>
+      <p class="detalle">reúnen <span data-k="remitidos">—</span> proposiciones</p>
+    </article>
+    <article class="tarjeta">
+      <h3>Leyes publicadas</h3>
+      <p class="cifra" data-k="leyes">—</p>
+      <p class="detalle" data-k="leyesDetalle">—</p>
+    </article>
+    <article class="tarjeta">
+      <h3>De la presentación al Senado</h3>
+      <p class="cifra"><span data-k="medianaSenado">—</span> <span class="unidad">días</span></p>
+      <p class="detalle">mediana, en días calendario</p>
+    </article>
+  </div>
+  <aside class="nota-caja">
+    <h3>Definiciones</h3>
+    <p><strong>Proposición legislativa (PL):</strong> Iniciativa presentada ante la Cámara de Diputados para aprobar, modificar o derogar una ley, reformar la Constitución o aprobar una resolución legislativa. La presentan los diputados a través de su grupo parlamentario, el Poder Ejecutivo y otras entidades con derecho de iniciativa. Cada una recibe su propio número, terminado en -CD (por ejemplo, 00028-2026-2031-CD), y sigue su trámite en la Cámara (comisión, dictamen y Pleno). Cuando varias proposiciones tratan el mismo tema, la comisión puede acumularlas en un solo dictamen, que el Pleno debate y vota como un único texto.</p>
+    <p>Las proposiciones legislativas comprenden también las actualizaciones, que son proposiciones del periodo 2021-2026 presentadas de nuevo en la Cámara de Diputados.</p>
+    <p><strong>Propuesta enviada al Senado (PS):</strong> Texto aprobado por el Pleno de la Cámara de Diputados y remitido al Senado para su revisión. El Senado le asigna un número propio, terminado en -S. En el Senado, cada propuesta pasa a una comisión, cuyo dictamen recomienda aprobarla, aprobarla con modificaciones “que no la desnaturalicen” o rechazarla, salvo que se la exonere de ese paso. Luego pasa a votación en el Pleno. Si la propuesta es aprobada, se envía al Poder Ejecutivo para que la promulgue y se publique como ley. Las resoluciones legislativas propias de la Cámara no pasan por el Senado, sino que se publican directamente.</p>
+  </aside>
+</section>
+
+<!-- 2. RECORRIDO -->
+<section id="recorrido" class="seccion">
+  <h2>El recorrido de las proposiciones</h2>
+  <p class="intro">En el sistema bicameral, una proposición nace en la Cámara de Diputados: pasa a una comisión, recibe un dictamen, se debate y vota en el Pleno y, si se aprueba, se envía al Senado como propuesta. El trabajo de la Cámara termina con ese envío. Solo si el Senado la aprueba, la ley se publica en El Peruano.</p>
+  <div class="panel">
+    <h3>Cuántas proposiciones llegaron a cada etapa</h3>
+    <p class="nota">Cada barra cuenta las proposiciones que alcanzaron esa etapa o una posterior. Desde el envío al Senado, varias proposiciones viajan juntas como una sola propuesta: el número de propuestas va al lado.</p>
+    <div class="grafico" id="g-embudo"></div>
+    <p class="nota" data-k="notaEmbudo">—</p>
+  </div>
+  <div class="dos-columnas">
+    <div class="panel">
+      <h3>Dónde están hoy las proposiciones</h3>
+      <p class="nota">Situación de cada proposición al <span data-k="fCorteCorta">—</span>.</p>
+      <div class="grafico" id="g-situacion"></div>
+    </div>
+    <div class="panel">
+      <h3>Cuánto demora cada paso</h3>
+      <p class="nota">Mediana en días calendario, entre las proposiciones que dieron ese paso.</p>
+      <ol class="pasos" id="pasos">
+        <li><span class="paso-nombre">De la presentación a la comisión</span><span class="paso-valor"><span data-k="tComision">—</span> días</span></li>
+        <li><span class="paso-nombre">De la comisión al dictamen</span><span class="paso-valor"><span data-k="tDictamen">—</span> días</span></li>
+        <li><span class="paso-nombre">Del dictamen a la aprobación en el Pleno</span><span class="paso-valor"><span data-k="tAprobado">—</span> días</span></li>
+        <li><span class="paso-nombre">De la aprobación al envío al Senado</span><span class="paso-valor"><span data-k="tRemitido">—</span> días</span></li>
+        <li class="paso-total"><span class="paso-nombre">De la presentación al envío al Senado</span><span class="paso-valor"><span data-k="medianaSenado2">—</span> días</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3. RITMO -->
+<section id="ritmo" class="seccion">
+  <h2>El ritmo semana a semana</h2>
+  <div class="panel">
+    <h3>Proposiciones presentadas por semana</h3>
+    <p class="nota">Las actualizaciones son proposiciones del periodo 2021-2026 que se volvieron a presentar en la nueva Cámara; van en su propio color.</p>
+    <div class="leyenda" id="ley-presentados"></div>
+    <div class="grafico" id="g-presentados"></div>
+    <p class="nota" data-k="notaRitmo">—</p>
+  </div>
+  <div class="panel">
+    <h3>Dictámenes, aprobaciones y envíos al Senado por semana</h3>
+    <p class="nota">En proposiciones. Un dictamen que acumula varias proposiciones cuenta una vez por cada proposición.</p>
+    <div class="leyenda" id="ley-hitos"></div>
+    <div class="grafico" id="g-hitos"></div>
+  </div>
+</section>
+
+<!-- 4. PROPONENTES -->
+<section id="proponentes" class="seccion">
+  <h2>Quién propone y hasta dónde llega</h2>
+  <p class="intro">Además de los diputados, pueden presentar proposiciones el Poder Ejecutivo, el Poder Judicial, los organismos autónomos, los colegios profesionales, los gobiernos locales y los ciudadanos. Haz clic en una fila para filtrar todo el dashboard por ese proponente.</p>
+  <div class="panel">
+    <div class="tabla-caja" id="t-proponentes"></div>
+  </div>
+  <aside class="nota-caja">
+    <h3>El caso del Poder Ejecutivo</h3>
+    <p data-k="notaEjecutivo">—</p>
+  </aside>
+</section>
+
+<!-- 5. BANCADAS -->
+<section id="bancadas" class="seccion">
+  <h2>Bancadas</h2>
+  <p class="intro">Proposiciones de diputados según la bancada que las presenta. Las actualizaciones pedidas por una bancada se cuentan en ella. Haz clic en una barra o fila para filtrar por esa bancada.</p>
+  <div class="dos-columnas">
+    <div class="panel">
+      <h3>Proposiciones presentadas por diputado</h3>
+      <p class="nota">Proposiciones de la bancada divididas entre sus diputados.</p>
+      <div class="grafico" id="g-bancada-por-dip"></div>
+    </div>
+    <div class="panel">
+      <h3>Proposiciones enviadas al Senado</h3>
+      <p class="nota">Proposiciones de la bancada aprobadas por el Pleno y enviadas al Senado.</p>
+      <div class="grafico" id="g-bancada-senado"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Detalle por bancada</h3>
+    <div class="tabla-caja" id="t-bancadas"></div>
+  </div>
+  <div class="panel">
+    <h3>Firmas entre bancadas</h3>
+    <p class="nota">Cada celda cuenta las proposiciones de la bancada de la fila que llevan al menos una firma de un diputado de la bancada de la columna. Se cuentan todos los firmantes que registra el portal, en cualquiera de sus tres tipos: autor principal, coautor y adherente. La diagonal, que es la propia bancada, va en gris.</p>
+    <div class="grafico" id="g-cofirmas"></div>
+    <p class="nota" data-k="notaCofirmas">—</p>
+  </div>
+</section>
+
+<!-- 6. DIPUTADOS -->
+<section id="diputados" class="seccion">
+  <h2>Diputados</h2>
+  <p class="intro">Proposiciones firmadas por cada diputado según su condición de firmante: autor principal, coautor o adherente. Las columnas de avance cuentan las proposiciones en las que es autor principal. Solo incluye proposiciones legislativas: no considera mociones ni las otras funciones de la Cámara.</p>
+  <div class="panel">
+    <div class="tabla-controles">
+      <label class="campo">Buscar diputado
+        <input type="search" id="buscar-diputado" placeholder="Nombre o bancada">
+      </label>
+    </div>
+    <div class="tabla-caja alta" id="t-diputados"></div>
+  </div>
+</section>
+
+<!-- 7. COMISIONES -->
+<section id="comisiones" class="seccion">
+  <h2>Comisiones</h2>
+  <p class="intro">Cada proposición se deriva a una o dos comisiones (artículo 113 del Reglamento). Aquí se cuenta en la primera comisión asignada, que es la principal. Haz clic en una porción o fila para filtrar por esa comisión.</p>
+  <div class="panel">
+    <h3>Distribución de las proposiciones por comisión</h3>
+    <div class="grafico" id="g-pastel"></div>
+  </div>
+  <div class="panel">
+    <h3>Detalle por comisión</h3>
+    <div class="tabla-caja" id="t-comisiones"></div>
+    <p class="nota">Días hábiles: de lunes a viernes, sin feriados nacionales ni días no laborables para el sector público. El plazo para dictaminar es de 60 días hábiles, o 15 si la proposición es urgente (artículos 114 y 116).</p>
+  </div>
+</section>
+
+<!-- 8. REGLAMENTO -->
+<section id="reglamento" class="seccion">
+  <h2>Cumplimiento del Reglamento</h2>
+  <p class="intro">Plazos y reglas del Reglamento de la Cámara de Diputados que se pueden medir con los datos del portal.</p>
+  <div class="reglas" id="reglas"></div>
+  <div class="panel">
+    <h3>Tiempo en comisión de las proposiciones que esperan dictamen</h3>
+    <p class="nota">Proposiciones en comisión al <span data-k="fCorteCorta">—</span>, según los días hábiles desde que llegaron a la comisión. La línea marca el plazo general de 60 días hábiles; para las urgentes es de 15.</p>
+    <div class="leyenda" id="ley-espera"></div>
+    <div class="grafico" id="g-espera"></div>
+  </div>
+</section>
+
+<!-- 9. SENADO -->
+<section id="senado" class="seccion">
+  <h2>Qué pasó en el Senado</h2>
+  <p class="intro">El Senado revisa cada propuesta enviada por la Cámara: puede aprobarla tal cual, aprobarla con cambios o rechazarla, y su decisión es final. Si la aprueba, envía la autógrafa al Presidente de la República para que la promulgue. Esta sección cuenta <strong>propuestas</strong>, no proposiciones.</p>
+  <div class="tarjetas">
+    <article class="tarjeta"><h3>Propuestas recibidas</h3><p class="cifra" data-k="sRecibidas">—</p><p class="detalle">reúnen <span data-k="sProyectos">—</span> proposiciones de la Cámara</p></article>
+    <article class="tarjeta destacada"><h3>Leyes publicadas</h3><p class="cifra" data-k="sLeyes">—</p><p class="detalle" data-k="sAutografasDetalle">—</p></article>
+    <article class="tarjeta"><h3>En agenda del Pleno del Senado</h3><p class="cifra" data-k="sAgenda">—</p><p class="detalle">con dictamen o exoneradas</p></article>
+    <article class="tarjeta"><h3>En comisión o por derivar</h3><p class="cifra" data-k="sComision">—</p><p class="detalle" data-k="sComisionDetalle">—</p></article>
+  </div>
+  <div class="panel">
+    <h3>Propuestas enviadas al Senado</h3>
+    <div class="tabla-caja" id="t-senado"></div>
+    <p class="nota" data-k="notaSenado">—</p>
+  </div>
+</section>
+
+<!-- 10. OPINIONES -->
+<section id="opiniones" class="seccion">
+  <h2>Opiniones ciudadanas</h2>
+  <p class="intro">El portal del Congreso permite que cualquier persona opine sobre una proposición. Se registraron <strong data-k="opTotal">—</strong> opiniones sobre <span data-k="opProyectos">—</span> proposiciones.</p>
+  <div class="panel">
+    <h3>Las diez proposiciones con más opiniones</h3>
+    <div class="grafico" id="g-opiniones"></div>
+    <p class="nota" data-k="notaOpiniones">—</p>
+  </div>
+</section>
+
+<!-- 11. BUSCADOR -->
+<section id="buscador" class="seccion">
+  <h2>Buscador de proposiciones</h2>
+  <p class="intro">Todas las proposiciones que cumplen los filtros de arriba. Busca por número, título o autor y abre la ficha oficial en el portal del Congreso.</p>
+  <div class="panel">
+    <div class="tabla-controles">
+      <label class="campo crece">Buscar
+        <input type="search" id="buscar-proyecto" placeholder="Número, palabra del título o autor">
+      </label>
+      <label class="campo">Situación
+        <select id="buscar-situacion"><option value="">Todas</option></select>
+      </label>
+    </div>
+    <p class="nota" id="buscador-conteo" aria-live="polite">—</p>
+    <div class="tabla-caja" id="t-buscador"></div>
+    <div class="paginacion" id="paginacion"></div>
+  </div>
+</section>
+
+<!-- 12. BUSCADOR POR DIPUTADO -->
+<section id="por-diputado" class="seccion">
+  <h2>Buscador por diputado</h2>
+  <p class="intro">Elige un diputado para ver las proposiciones que firmó y marca las condiciones de firmante que quieres incluir. Respeta los filtros de arriba.</p>
+  <div class="panel">
+    <div class="tabla-controles">
+      <label class="campo crece">Diputado
+        <select id="dip-sel"><option value="">Elige un diputado</option></select>
+      </label>
+      <fieldset class="casillas">
+        <legend>Condición de firmante</legend>
+        <label><input type="checkbox" name="dip-rol" value="1" checked> Autor principal</label>
+        <label><input type="checkbox" name="dip-rol" value="2" checked> Coautor</label>
+        <label><input type="checkbox" name="dip-rol" value="3" checked> Adherente</label>
+      </fieldset>
+    </div>
+    <p class="nota" id="dip-conteo" aria-live="polite">—</p>
+    <div class="tabla-caja alta" id="t-por-diputado"></div>
+  </div>
+</section>
+
+<!-- 13. METODOLOGÍA -->
+<section id="metodologia" class="seccion">
+  <h2>Metodología</h2>
+  <details class="panel" open>
+    <summary>Fuentes, definiciones y limitaciones</summary>
+    <h3>Fuentes</h3>
+    <ul>
+      <li>Fichas de cada proposición en el <a href="https://wb2server.congreso.gob.pe/spley-portal/" rel="noopener">portal de proposiciones legislativas del Congreso de la República</a>, descargadas el <span data-k="fDescarga">—</span>: datos generales, firmantes, historial de trámite y opiniones ciudadanas.</li>
+      <li>Fichas del Senado de las propuestas que envió la Cámara.</li>
+      <li>Reglamento de la Cámara de Diputados y Reglamento del Senado de la República, para las etapas y los plazos.</li>
+    </ul>
+    <h3>Definiciones</h3>
+    <ul>
+      <li><strong>Periodo:</strong> Primera Legislatura Ordinaria 2026, del 27 de julio al 21 de diciembre de 2026. <span data-k="notaCorte">—</span></li>
+      <li><strong>Proposición legislativa (PL):</strong> cada iniciativa presentada en la Cámara, con su número (00001-2026-2031-CD a <span data-k="ultimoProyecto">—</span>). La definición completa está en el Resumen.</li>
+      <li><strong>Propuesta enviada al Senado (PS):</strong> el texto que aprueba el Pleno y la Cámara envía al Senado. Puede reunir varias proposiciones acumuladas.</li>
+      <li><strong>Actualización:</strong> proposición del periodo 2021-2026 que se volvió a presentar en la nueva Cámara, según el portal.</li>
+      <li><strong>Etapas:</strong> se toma la primera fecha en que el historial de la proposición registra cada estado: en comisión, con dictamen, en agenda o en debate del Pleno, aprobada y enviada al Senado. Algunas proposiciones llegaron al Pleno exoneradas de dictamen.</li>
+      <li><strong>Diputados y su bancada:</strong> nombre y grupo parlamentario de cada diputado según la <a href="https://diputados.congreso.gob.pe/diputado/" target="_blank" rel="noopener">lista oficial de la Cámara de Diputados</a>, consultada el <span data-k="fDiputados">—</span>. Los cargos de la Mesa Directiva salen de su <a href="https://diputados.congreso.gob.pe/mesa-directiva/" target="_blank" rel="noopener">página oficial</a>, consultada en la misma fecha.</li>
+      <li><strong>Bancada de una proposición:</strong> el grupo parlamentario que la presenta según el portal. En las actualizaciones pedidas por una bancada, la que figura en el título.</li>
+      <li><strong>Comisión principal:</strong> la primera comisión a la que se derivó la proposición.</li>
+      <li><strong>Días hábiles:</strong> de lunes a viernes, sin los feriados nacionales ni los días no laborables para el sector público que caen en la legislatura (<span data-k="feriados">—</span>). Es una aproximación: no considera el calendario interno de la Cámara.</li>
+      <li><strong>Plazos:</strong> 60 días hábiles para dictaminar (art. 114) o 15 si es urgente (art. 116), contados desde la llegada a la comisión; 15 días hábiles para enviar al Senado lo aprobado (art. 148), o 5 si es urgente. En el Senado: 90 días hábiles para dictaminar (art. 114) o 7 si es urgente (art. 116).</li>
+      <li><strong>Leyes:</strong> propuestas que el Senado aprobó y que se publicaron en El Peruano. Una ley se atribuye a todas las proposiciones que reúne su propuesta.</li>
+    </ul>
+    <h3>Limitaciones</h3>
+    <ul>
+      <li>Solo cubre la función legislativa: proposiciones de ley y de resolución legislativa. No incluye mociones, control político, acusaciones constitucionales ni otras funciones de la Cámara.</li>
+      <li>El portal no indica la fecha en que se declaró urgente una proposición; el plazo de urgencia se mide desde la llegada a la comisión.</li>
+      <li>Las proposiciones declarativas (declaraciones de interés nacional o necesidad pública) se identifican por las palabras de su título.</li>
+      <li>Los datos reflejan lo que registraba el portal en la fecha de descarga; el Congreso puede corregir o completar fichas después.</li>
+    </ul>
+    <h3>Datos y código</h3>
+    <p>Descarga los datos en CSV: <a href="data/proposiciones.csv" download>proposiciones</a>, <a href="data/firmantes.csv" download>firmantes</a> y <a href="data/senado.csv" download>propuestas en el Senado</a>. Los genera el script <code>scripts/construir_datos.py</code> de este repositorio a partir de las fichas del portal.</p>
+  </details>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p>Datos del portal de proposiciones legislativas del Congreso de la República del Perú, con corte al <span data-k="fCorte">—</span>. Datos generados el <span data-k="fGenerado">—</span>.</p>
+    <p>Elaborado por <a href="https://dgarcesg.github.io" target="_blank" rel="noopener">dgarcesg.github.io</a></p>
+  </div>
+</footer>
+
+<script src="js/d3.v7.min.js"></script>
+<script src="data/datos.js"></script>
+<script src="js/graficos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

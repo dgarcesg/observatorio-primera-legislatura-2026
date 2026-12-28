@@ -1,0 +1,10 @@
+# Datos crudos descargados del portal (pesan ~13 MB; se regeneran con scripts/descargar_fichas.py)
+data/fichas*/
+data/*_log.txt
+
+# Insumos locales
+*.xlsx
+*.pdf
+
+__pycache__/
+*.pyc
